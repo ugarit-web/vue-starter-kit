@@ -1,0 +1,31 @@
+{
+    "name": "ugarit-artifacts/i18n",
+    "description": "Dynamic entity translations, multilingual dictionaries, locale resolution and RTL/LTR support",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Muath R Abu Ouda",
+            "email": "muathrabuouda@hotmail.com",
+            "role": "Vision Leader of Ugarit"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "ugarit/framework": "^1.04.04"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ugarit\\Artifacts\\I18n\\": "src/",
+            "Ugarit\\Artifacts\\I18n\\Database\\Factories\\": "database/factories/",
+            "Ugarit\\Artifacts\\I18n\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "extra": {
+        "ugarit": {
+            "providers": [
+                "Ugarit\\Artifacts\\I18n\\Providers\\I18nServiceProvider"
+            ]
+        }
+    }
+}

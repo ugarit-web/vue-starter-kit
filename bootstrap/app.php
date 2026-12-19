@@ -1,13 +1,15 @@
 <?php
 
-use App\Http\Middleware\HandleAppearance;
-use App\Http\Middleware\HandleInertiaRequests;
-use App\Http\Middleware\SetTeamUrlDefaults;
+declare(strict_types=1);
+
+use Apps\Panel\Http\Middleware\HandleAppearance;
+use Apps\Panel\Http\Middleware\HandleInertiaRequests;
 use Heritage\Foundation\Application;
 use Heritage\Foundation\Configuration\Exceptions;
 use Heritage\Foundation\Configuration\Middleware;
 use Heritage\Http\Middleware\AddLinkHeadersForPreloadedAssets;
 use Heritage\Http\Request;
+use Ugarit\Artifacts\Teams\Http\Middleware\SetTeamUrlDefaults;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(

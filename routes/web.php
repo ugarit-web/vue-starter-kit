@@ -1,21 +1,20 @@
 <?php
 
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\Teams\TeamInvitationController;
-use App\Http\Middleware\EnsureTeamMembership;
-use Heritage\Support\Facades\Route;
+declare(strict_types=1);
 
-Route::inertia('/', 'Welcome')->name('home');
+/*
+|--------------------------------------------------------------------------
+| Multi-Surface Web Routing Dispatcher
+|--------------------------------------------------------------------------
+| Coordinates independent application delivery surfaces:
+| 1. apps/web   - Public website & landing page
+| 2. apps/panel - Team-scoped dashboard & user settings
+| 3. apps/auth  - Authentication & WebAuthn discovery endpoints
+*/
 
-Route::prefix('{current_team}')
-    ->middleware(['auth', 'verified', EnsureTeamMembership::class])
-    ->group(function () {
-        Route::get('dashboard', DashboardController::class)->name('dashboard');
-    });
+require base_path('apps/web/routes/web.php');
+require base_path('apps/panel/routes/web.php');
 
-Route::middleware(['auth'])->group(function () {
-    Route::post('invitations/{invitation}/accept', [TeamInvitationController::class, 'accept'])->name('invitations.accept');
-    Route::delete('invitations/{invitation}', [TeamInvitationController::class, 'decline'])->name('invitations.decline');
-});
-
-require __DIR__.'/settings.php';
+if (file_exists(base_path('apps/auth/routes/web.php'))) {
+    require base_path('apps/auth/routes/web.php');
+}

@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\TeamInvitation;
+use Ugarit\Artifacts\Teams\Models\TeamInvitation;
 use Heritage\Support\Facades\Schedule;
 
 Schedule::call(function () {
