@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Ugarit\Artifacts\Geography\Database\Factories;
 
 use Heritage\Database\Eloquent\Factories\Factory;
@@ -9,21 +7,12 @@ use Ugarit\Artifacts\Geography\Models\Country;
 use Ugarit\Artifacts\Geography\Models\Governorate;
 
 /**
- * Class GovernorateFactory
- *
- * Eloquent factory for generating administrative Governorate/Province models.
+ * Unified factory for Governorate entities and their multilingual translations.
  *
  * @extends Factory<Governorate>
  */
 class GovernorateFactory extends Factory
 {
-    /**
-     * The name of the factory's corresponding model.
-     *
-     * @var class-string<Governorate>
-     */
-    protected $model = Governorate::class;
-
     /**
      * Define the model's default state.
      *
@@ -33,21 +22,10 @@ class GovernorateFactory extends Factory
     {
         return [
             'country_id' => Country::factory(),
-            'name' => fake()->city() . ' Province',
-            'code' => strtoupper(fake()->lexify('??')),
-            'is_active' => true,
+            'slug' => $this->faker->unique()->slug(),
+            'code' => $this->faker->words(2, true),
+            'active' => true,
+            'name' => $this->faker->words(2, true),
         ];
-    }
-
-    /**
-     * Indicate that the governorate is inactive.
-     *
-     * @return static
-     */
-    public function inactive(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'is_active' => false,
-        ]);
     }
 }

@@ -4,30 +4,30 @@ declare(strict_types=1);
 
 namespace Ugarit\Artifacts\Geography\Database\Seeders;
 
-use Heritage\Database\ArtifactSeeder;
+use Heritage\Database\Seeder;
 
 /**
- * Class GeographyDatabaseSeeder
+ * Master database seeder for the Geography artifact domain.
  *
- * Master artifact database seeder for the Ugarit Geography ecosystem.
- * Orchestrates entity seeders across the territorial hierarchy:
- * Countries -> Governorates -> Cities -> Districts -> Locations.
- *
- * Supports selective table seeding when executed from application-level
- * orchestrators such as AppSeeder.
+ * Seeds geographic entities in strict hierarchical order:
+ * countries, governorates, cities, districts, and locations.
  */
-class GeographyDatabaseSeeder extends ArtifactSeeder
+class GeographyDatabaseSeeder extends Seeder
 {
     /**
-     * Map of geography domain tables to their dedicated seeder classes.
+     * Run the database seeds for the geography domain.
      *
-     * @var array<string, class-string<\Heritage\Database\Seeder>>
+     * @return void
      */
-    protected array $tableSeeders = [
-        'countries' => CountrySeeder::class,
-        'governorates' => GovernorateSeeder::class,
-        'cities' => CitySeeder::class,
-        'districts' => DistrictSeeder::class,
-        'locations' => LocationSeeder::class,
-    ];
+    public function run(): void
+    {
+        // Execute hierarchical geographic seeders from parent to child entities
+        $this->call([
+            CountrySeeder::class,
+            GovernorateSeeder::class,
+            CitySeeder::class,
+            DistrictSeeder::class,
+            LocationSeeder::class,
+        ]);
+    }
 }

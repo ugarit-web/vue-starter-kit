@@ -1,18 +1,8 @@
 {
     "name": "ugarit-artifacts/geography",
-    "description": "Ugarit Geography Artifact — autonomous backend countries, governorates, cities, and locations territorial hierarchy capabilities.",
+    "description": "ISO countries, governorates/states, cities, districts, addresses and geospatial coordinates",
     "type": "library",
     "license": "MIT",
-    "keywords": [
-        "ugarit",
-        "ugarit-artifact",
-        "ada",
-        "geography",
-        "countries",
-        "cities",
-        "locations",
-        "territories"
-    ],
     "authors": [
         {
             "name": "Muath R Abu Ouda",
@@ -21,13 +11,16 @@
         }
     ],
     "require": {
-        "php": "^8.2",
-        "ugarit/framework": "^1.00.14",
-        "ugarit-artifacts/i18n": "^1.00.00"
+        "php": "^8.3",
+        "ugarit/framework": "^1.04.04",
+        "ugarit-artifacts/i18n": "^2.00.06",
+        "ugarit-artifacts/l10n": "^1.00.00"
     },
     "autoload": {
         "psr-4": {
-            "Ugarit\\Artifacts\\Geography\\": "src/"
+            "Ugarit\\Artifacts\\Geography\\": "src/",
+            "Ugarit\\Artifacts\\Geography\\Database\\Factories\\": "database/factories/",
+            "Ugarit\\Artifacts\\Geography\\Database\\Seeders\\": "database/seeders/"
         }
     },
     "extra": {
@@ -36,7 +29,5 @@
                 "Ugarit\\Artifacts\\Geography\\Providers\\GeographyServiceProvider"
             ]
         }
-    },
-    "minimum-stability": "dev",
-    "prefer-stable": true
+    }
 }

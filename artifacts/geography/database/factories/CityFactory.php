@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Ugarit\Artifacts\Geography\Database\Factories;
 
 use Heritage\Database\Eloquent\Factories\Factory;
@@ -9,21 +7,12 @@ use Ugarit\Artifacts\Geography\Models\City;
 use Ugarit\Artifacts\Geography\Models\Governorate;
 
 /**
- * Class CityFactory
- *
- * Eloquent factory for generating City models linked to parent governorates.
+ * Unified factory for City entities and their multilingual translations.
  *
  * @extends Factory<City>
  */
 class CityFactory extends Factory
 {
-    /**
-     * The name of the factory's corresponding model.
-     *
-     * @var class-string<City>
-     */
-    protected $model = City::class;
-
     /**
      * Define the model's default state.
      *
@@ -33,21 +22,10 @@ class CityFactory extends Factory
     {
         return [
             'governorate_id' => Governorate::factory(),
-            'name' => fake()->city(),
-            'postal_code' => fake()->postcode(),
-            'is_active' => true,
+            'slug' => $this->faker->unique()->slug(),
+            'postal_code' => $this->faker->words(2, true),
+            'active' => true,
+            'name' => $this->faker->words(2, true),
         ];
-    }
-
-    /**
-     * Indicate that the city is inactive.
-     *
-     * @return static
-     */
-    public function inactive(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'is_active' => false,
-        ]);
     }
 }

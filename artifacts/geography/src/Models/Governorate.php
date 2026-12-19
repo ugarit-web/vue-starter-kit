@@ -8,82 +8,73 @@ use Heritage\Database\Eloquent\Factories\HasFactory;
 use Heritage\Database\Eloquent\Model;
 use Heritage\Database\Eloquent\Relations\BelongsTo;
 use Heritage\Database\Eloquent\Relations\HasMany;
-use Ugarit\Artifacts\I18n\Traits\HasTranslatableAttributes;
+use Heritage\Database\Eloquent\SoftDeletes;
 
 /**
- * Class Governorate
- *
- * Represents an administrative governorate, province, or primary state subdivision.
- *
- * Capabilities:
- * - Multilingual translation resolution for governorate names.
- * - Relationship up to the sovereign Country model.
- * - Relationship down to subordinate City models.
- *
- * @property int $id Unique primary key identifier.
- * @property int $country_id Foreign key referencing parent country.
- * @property string $name Primary localized governorate/province name.
- * @property string|null $code Official administrative regional code.
- * @property bool $is_active Operational activation flag.
- * @property \Heritage\Support\Carbon|null $created_at Timestamp of record creation.
- * @property \Heritage\Support\Carbon|null $updated_at Timestamp of last update.
- * @property-read Country $country Parent country instance.
- * @property-read \Heritage\Database\Eloquent\Collection<int, City> $cities Collection of child cities.
+ * Eloquent model representing a Governorate entity, with translatable attributes (stored in its
+ * translation table) and soft deletion.
  */
 class Governorate extends Model
 {
-    use HasFactory, HasTranslatableAttributes;
+    use HasFactory, SoftDeletes;
 
     /**
-     * The attributes that are translatable into multiple locales.
+     * Mass-assignable attributes.
      *
-     * @var array<int, string>
+     * @var list<string>
+     */
+    protected $fillable = [
+        'country_id',
+        'slug',
+        'code',
+        'active',
+    ];
+
+    /**
+     * Translatable attribute keys handled by the translation layer.
+     *
+     * @var list<string>
      */
     protected array $translatable = [
         'name',
     ];
 
     /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
-    protected $fillable = [
-        'country_id',
-        'name',
-        'code',
-        'is_active',
-    ];
-
-    /**
-     * The attributes that should be cast to native types.
+     * Attribute casting definitions.
      *
      * @var array<string, string>
      */
     protected $casts = [
-        // Cast is_active attribute to boolean
-        'is_active' => 'boolean',
+        'country_id' => 'integer',
+        'active' => 'boolean',
     ];
 
     /**
-     * Define an inverse one-to-many relationship with the parent Country model.
+     * Fallback mapping for translatable fields.
      *
-     * @return BelongsTo The parent country relation instance.
+     * @var array<string, string>
+     */
+    protected array $translatableFallback = [
+        'name' => 'slug',
+    ];
+
+    /**
+     * The country the governorate belongs to.
+     *
+     * @return BelongsTo<Country, $this>
      */
     public function country(): BelongsTo
     {
-        // Associate with parent country via country_id
-        return $this->belongsTo(Country::class, 'country_id');
+        return $this->belongsTo(Country::class);
     }
 
     /**
-     * Define a one-to-many relationship with subordinate City models.
+     * The cities of the governorate.
      *
-     * @return HasMany Collection of cities within this governorate.
+     * @return HasMany<City, $this>
      */
     public function cities(): HasMany
     {
-        // Link to child cities referencing governorate_id foreign key
-        return $this->hasMany(City::class, 'governorate_id');
+        return $this->hasMany(City::class);
     }
 }

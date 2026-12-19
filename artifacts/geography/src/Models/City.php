@@ -8,112 +8,83 @@ use Heritage\Database\Eloquent\Factories\HasFactory;
 use Heritage\Database\Eloquent\Model;
 use Heritage\Database\Eloquent\Relations\BelongsTo;
 use Heritage\Database\Eloquent\Relations\HasMany;
-use Heritage\Database\Eloquent\Relations\HasOneThrough;
-use Ugarit\Artifacts\I18n\Traits\HasTranslatableAttributes;
+use Heritage\Database\Eloquent\SoftDeletes;
 
 /**
- * Class City
- *
- * Represents an administrative city or municipality belonging to a specific governorate.
- *
- * Capabilities:
- * - Multilingual translation resolution for city names via HasTranslatableAttributes.
- * - Belonging relationship linking each city to its parent governorate.
- *
- * @property int $id Unique primary key identifier.
- * @property int $governorate_id Foreign key reference to parent governorate.
- * @property string $name Primary default localized city name.
- * @property string|null $postal_code Official regional postal or zip code.
- * @property bool $is_active Operational activation flag.
- * @property \Heritage\Support\Carbon|null $created_at Timestamp of record creation.
- * @property \Heritage\Support\Carbon|null $updated_at Timestamp of last update.
- * @property-read Governorate $governorate Parent governorate instance.
+ * Eloquent model representing a City entity, with translatable attributes (stored in its
+ * translation table) and soft deletion.
  */
 class City extends Model
 {
-    use HasFactory, HasTranslatableAttributes;
+    use HasFactory, SoftDeletes;
 
     /**
-     * The attributes that are translatable into multiple locales.
+     * Mass-assignable attributes.
      *
-     * @var array<int, string>
+     * @var list<string>
+     */
+    protected $fillable = [
+        'governorate_id',
+        'slug',
+        'postal_code',
+        'active',
+    ];
+
+    /**
+     * Translatable attribute keys handled by the translation layer.
+     *
+     * @var list<string>
      */
     protected array $translatable = [
         'name',
     ];
 
     /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
-    protected $fillable = [
-        'governorate_id',
-        'name',
-        'postal_code',
-        'is_active',
-    ];
-
-    /**
-     * The attributes that should be cast to native types.
+     * Attribute casting definitions.
      *
      * @var array<string, string>
      */
     protected $casts = [
-        // Cast is_active attribute to boolean
-        'is_active' => 'boolean',
+        'governorate_id' => 'integer',
+        'active' => 'boolean',
     ];
 
     /**
-     * Define an inverse one-to-many relationship with the parent Governorate model.
+     * Fallback mapping for translatable fields.
      *
-     * @return BelongsTo The parent governorate relation instance.
+     * @var array<string, string>
+     */
+    protected array $translatableFallback = [
+        'name' => 'slug',
+    ];
+
+    /**
+     * The governorate the city belongs to.
+     *
+     * @return BelongsTo<Governorate, $this>
      */
     public function governorate(): BelongsTo
     {
-        // Associate the city with its parent governorate through governorate_id
-        return $this->belongsTo(Governorate::class, 'governorate_id');
+        return $this->belongsTo(Governorate::class);
     }
 
     /**
-     * Define a compound has-one-through relationship with the sovereign Country model.
+     * The districts of the city.
      *
-     * Enables direct traversal: City -> Governorate -> Country.
-     *
-     * @return HasOneThrough The country relation instance resolved through governorate.
-     */
-    public function country(): HasOneThrough
-    {
-        // Navigate to sovereign country through the intermediary Governorate model
-        return $this->hasOneThrough(
-            Country::class,
-            Governorate::class,
-            'id',             // Foreign key on governorates table
-            'id',             // Foreign key on countries table
-            'governorate_id', // Local key on cities table
-            'country_id'      // Local key on governorates table
-        );
-    }
-
-    /**
-     * Define a one-to-many relationship with child District / Neighborhood models.
-     *
-     * @return HasMany Collection of districts within this city.
+     * @return HasMany<District, $this>
      */
     public function districts(): HasMany
     {
-        // Link to child districts referencing city_id
-        return $this->hasMany(District::class, 'city_id');
+        return $this->hasMany(District::class);
     }
 
     /**
-     * Define a one-to-many relationship with physical Location records in this city.
+     * The locations of the city.
      *
-     * @return HasMany Collection of physical locations within this city.
+     * @return HasMany<Location, $this>
      */
     public function locations(): HasMany
     {
-        // Link to child locations referencing city_id
-        return $this->hasMany(Location::class, 'city_id');
+        return $this->hasMany(Location::class);
     }
 }

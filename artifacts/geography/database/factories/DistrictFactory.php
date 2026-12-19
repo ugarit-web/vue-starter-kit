@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Ugarit\Artifacts\Geography\Database\Factories;
 
 use Heritage\Database\Eloquent\Factories\Factory;
@@ -9,21 +7,12 @@ use Ugarit\Artifacts\Geography\Models\City;
 use Ugarit\Artifacts\Geography\Models\District;
 
 /**
- * Class DistrictFactory
- *
- * Eloquent factory for generating District models linked to parent cities.
+ * Unified factory for District entities and their multilingual translations.
  *
  * @extends Factory<District>
  */
 class DistrictFactory extends Factory
 {
-    /**
-     * The name of the factory's corresponding model.
-     *
-     * @var class-string<District>
-     */
-    protected $model = District::class;
-
     /**
      * Define the model's default state.
      *
@@ -33,22 +22,11 @@ class DistrictFactory extends Factory
     {
         return [
             'city_id' => City::factory(),
-            'name' => fake()->streetName() . ' District',
-            'code' => strtoupper(fake()->lexify('DIST-???')),
-            'postal_code' => fake()->postcode(),
-            'is_active' => true,
+            'slug' => $this->faker->unique()->slug(),
+            'code' => $this->faker->words(2, true),
+            'postal_code' => $this->faker->words(2, true),
+            'active' => true,
+            'name' => $this->faker->words(2, true),
         ];
-    }
-
-    /**
-     * Indicate that the district is inactive.
-     *
-     * @return static
-     */
-    public function inactive(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'is_active' => false,
-        ]);
     }
 }
