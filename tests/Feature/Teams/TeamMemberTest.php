@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Teams;
 
-use App\Enums\TeamRole;
-use App\Models\Team;
-use App\Models\User;
+use Ugarit\Artifacts\Teams\Enums\TeamRole;
+use Ugarit\Artifacts\Teams\Models\Team;
+use Apps\Auth\Models\User;
 use Heritage\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

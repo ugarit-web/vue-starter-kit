@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\Auth;
 
-use App\Enums\TeamRole;
-use App\Models\Team;
-use App\Models\TeamInvitation;
-use App\Models\User;
+use Ugarit\Artifacts\Teams\Enums\TeamRole;
+use Ugarit\Artifacts\Teams\Models\Team;
+use Ugarit\Artifacts\Teams\Models\TeamInvitation;
+use Apps\Auth\Models\User;
 use Heritage\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;

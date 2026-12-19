@@ -2,11 +2,11 @@
 
 namespace Tests\Feature\Teams;
 
-use App\Enums\TeamRole;
-use App\Models\Team;
-use App\Models\TeamInvitation;
-use App\Models\User;
-use App\Notifications\Teams\TeamInvitation as TeamInvitationNotification;
+use Ugarit\Artifacts\Teams\Enums\TeamRole;
+use Ugarit\Artifacts\Teams\Models\Team;
+use Ugarit\Artifacts\Teams\Models\TeamInvitation;
+use Apps\Auth\Models\User;
+use Ugarit\Artifacts\Teams\Notifications\TeamInvitation as TeamInvitationNotification;
 use Heritage\Foundation\Testing\RefreshDatabase;
 use Heritage\Support\Facades\Notification;
 use Tests\TestCase;
