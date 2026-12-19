@@ -3,24 +3,21 @@
 Thank you for contributing to `ugarit-artifacts/i18n`.
 
 ## Scope
-This artifact strictly handles backend internationalization capabilities. Frontend UI components, language switcher dropdowns, and Blade views belong in application starter kits—not here.
 
-## Branch Strategy
-* `main`: Stable production releases tagged with `v1.xx.xx`.
-* `1.x`: Maintenance branch for the 1.x line.
-* `develop`: Integration branch for new capabilities.
+Changes here are languages, locales, the database locale resolver, and the preference routes. Territorial data belongs to `ugarit-artifacts/geography`. Translatable model behavior belongs to `Heritage\Database\Eloquent\Concerns\Translatable`. Do not copy those types back into this artifact.
 
-## Commit Conventions
-Follow Conventional Commits:
-```text
-type(scope): imperative description
-```
-Examples:
-* `feat(locales): add script code resolution to LocaleDTO`
-* `fix(repository): ensure fallback locale returns default on empty query`
-* `test(pest): add coverage for rtl direction detection`
+A new column follows the schema in [SCHEMA.md](SCHEMA.md):
 
-## Quality Gates
-1. Syntax check: `php -l <file>`
-2. Code formatting: `vendor/bin/pint`
-3. Test suite: `php scribe test`
+* A value that changes per locale is `->translatable()` inside `Schema::createTranslatable()` (or `Schema::tableTranslatable()` on an existing table) and is listed on the model's `$translatable`.
+* A stable identifier stays on the main table. Language `code` is that identifier. A locale has no code column.
+* A parent link uses `foreignId()->constrained()`, and `nullOnDelete()` only when the child may outlive the parent, as `locales.country_id` does.
+
+## Standards
+
+* Conventional Commits: `feat(locales): store an optional country`.
+* Format with `vendor/bin/pint`.
+* Run `php scribe test` from the host application before opening a pull request.
+
+## Pull requests
+
+One logical change per pull request. Say which tables move, and update [SCHEMA.md](SCHEMA.md) in the same change when a migration adds, drops, or retypes a column.

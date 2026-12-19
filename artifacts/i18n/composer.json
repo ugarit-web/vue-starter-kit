@@ -1,17 +1,8 @@
 {
     "name": "ugarit-artifacts/i18n",
-    "description": "Ugarit I18n Artifact — autonomous backend internationalization, locales, and linguistic capabilities.",
+    "description": "Dynamic entity translations, multilingual dictionaries, locale resolution and RTL/LTR support",
     "type": "library",
     "license": "MIT",
-    "keywords": [
-        "ugarit",
-        "ugarit-artifact",
-        "ada",
-        "i18n",
-        "localization",
-        "locales",
-        "rtl"
-    ],
     "authors": [
         {
             "name": "Muath R Abu Ouda",
@@ -20,12 +11,14 @@
         }
     ],
     "require": {
-        "php": "^8.2",
-        "ugarit/framework": "^1.00.14"
+        "php": "^8.3",
+        "ugarit/framework": "^1.04.04"
     },
     "autoload": {
         "psr-4": {
-            "Ugarit\\Artifacts\\I18n\\": "src/"
+            "Ugarit\\Artifacts\\I18n\\": "src/",
+            "Ugarit\\Artifacts\\I18n\\Database\\Factories\\": "database/factories/",
+            "Ugarit\\Artifacts\\I18n\\Database\\Seeders\\": "database/seeders/"
         }
     },
     "extra": {
@@ -34,7 +27,5 @@
                 "Ugarit\\Artifacts\\I18n\\Providers\\I18nServiceProvider"
             ]
         }
-    },
-    "minimum-stability": "dev",
-    "prefer-stable": true
+    }
 }

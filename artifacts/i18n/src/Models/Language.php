@@ -6,59 +6,65 @@ namespace Ugarit\Artifacts\I18n\Models;
 
 use Heritage\Database\Eloquent\Factories\HasFactory;
 use Heritage\Database\Eloquent\Model;
-use Ugarit\Artifacts\I18n\Traits\HasTranslatableAttributes;
+use Heritage\Database\Eloquent\Relations\HasMany;
+use Heritage\Database\Eloquent\SoftDeletes;
 
 /**
- * Class Language
- *
- * Represents a recognized world language definition within the Ugarit system.
- *
- * Capabilities:
- * - Stores ISO-639 standard language codes.
- * - Maintains both international and native language denominations.
- * - Controls whether a language is globally active for content translation.
- *
- * @property int $id Unique primary key identifier.
- * @property string $iso_code Standard ISO-639 language code (e.g. 'ar', 'en').
- * @property string $name International English name of the language.
- * @property string $native_name Autonym / native denomination in the original language.
- * @property bool $is_active Operational activation flag.
- * @property \Heritage\Support\Carbon|null $created_at Timestamp of record creation.
- * @property \Heritage\Support\Carbon|null $updated_at Timestamp of last update.
+ * Eloquent model representing a Language entity, with translatable attributes (stored in its
+ * translation table) and soft deletion.
  */
 class Language extends Model
 {
-    use HasFactory, HasTranslatableAttributes;
+    use HasFactory, SoftDeletes;
 
     /**
-     * The attributes that can be localized and translated.
+     * Mass-assignable attributes.
      *
-     * @var array<int, string>
+     * @var list<string>
+     */
+    protected $fillable = [
+        'code',
+        'native_name',
+        'font',
+        'ltr',
+        'active',
+    ];
+
+    /**
+     * Translatable attribute keys handled by the translation layer.
+     *
+     * @var list<string>
      */
     protected array $translatable = [
         'name',
-        'native_name',
     ];
 
     /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
-    protected $fillable = [
-        'iso_code',
-        'name',
-        'native_name',
-        'is_active',
-    ];
-
-    /**
-     * The attributes that should be cast to native types.
+     * Attribute casting definitions.
      *
      * @var array<string, string>
      */
     protected $casts = [
-        // Cast is_active flag to boolean
-        'is_active' => 'boolean',
+        'ltr' => 'boolean',
+        'active' => 'boolean',
     ];
+
+    /**
+     * Fallback mapping for translatable fields.
+     *
+     * @var array<string, string>
+     */
+    protected array $translatableFallback = [
+        'name' => 'native_name',
+    ];
+
+    /**
+     * The locales of the language.
+     *
+     * @return HasMany<\Ugarit\Artifacts\L10n\Models\Locale, $this>
+     */
+    public function locales(): HasMany
+    {
+        return $this->hasMany(\Ugarit\Artifacts\L10n\Models\Locale::class);
+    }
 }

@@ -3,29 +3,21 @@
 declare(strict_types=1);
 
 use Heritage\Support\Facades\Route;
-use Ugarit\Artifacts\I18n\Http\Controllers\LanguageController;
-use Ugarit\Artifacts\I18n\Http\Controllers\LocaleController;
-use Ugarit\Artifacts\I18n\Http\Controllers\TranslationController;
+use Ugarit\Artifacts\I18n\Http\Controllers\Artifact\ArtifactController;
+use Ugarit\Artifacts\I18n\Http\Controllers\Language\Capabilities\LanguageController as LanguageCapabilitiesController;
+use Ugarit\Artifacts\I18n\Http\Controllers\Language\Capabilities\LanguageTranslationController as LanguageTranslationCapabilitiesController;
+use Ugarit\Artifacts\I18n\Http\Controllers\Language\Features\LanguageController as LanguageFeaturesController;
 
-/*
-|--------------------------------------------------------------------------
-| Ugarit Internationalization (i18n) Artifact Local Web Routes
-|--------------------------------------------------------------------------
-|
-| Registers in-application web resource routes for linguistic management:
-| - Locales
-| - Languages
-| - Translations
-|
-| Enables local dashboard, language management, and content translation execution.
-|
-*/
+Route::middleware(['web', 'auth'])->prefix('panel/artifact/i18n')->group(function () {
+    Route::get('/', [ArtifactController::class, 'show'])->name('i18n.artifact.show');
 
-Route::prefix(config('i18n.routes.web.prefix', 'i18n'))
-    ->middleware(config('i18n.routes.web.middleware', ['web']))
-    ->name(config('i18n.routes.web.as', 'i18n.'))
-    ->group(function () {
-        Route::resource('locales', LocaleController::class);
-        Route::resource('languages', LanguageController::class);
-        Route::resource('translations', TranslationController::class);
-    });
+    Route::resource('language', LanguageCapabilitiesController::class);
+
+    Route::resource('language-feature', LanguageFeaturesController::class)
+        ->only(['store', 'update'])
+        ->parameters(['language-feature' => 'language']);
+
+    Route::resource('{language}/language-translation', LanguageTranslationCapabilitiesController::class)
+        ->only(['store', 'update', 'destroy'])
+        ->scoped(['language_translation' => 'id']);
+});

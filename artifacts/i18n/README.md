@@ -2,59 +2,68 @@
 
 > **"Artifacts provide capabilities. Features define behavior."**
 
-The **I18n Artifact** is the official internationalization, locale management, and linguistic capability engine for the Ugarit Ecosystem. Built upon the **Artifact-Driven Architecture (ADA)**, it operates as a completely decoupled backend capability with zero presentation baggage.
+The **I18n Artifact** is the locale registry of the Ugarit ecosystem. It stores languages and locales, resolves a locale code to a `locale_id`, and exposes that resolution as the `translations` capability other artifacts require.
 
----
+It runs inside a host Ugarit application. It is not a standalone framework.
 
-## Role in the Ecosystem
+## Documentation
+
+- [Overview](OVERVIEW.md)
+- [Architecture](ARCHITECTURE.md)
+- [Database schema](SCHEMA.md)
+- [Installation](INSTALLATION.md)
+- [Roadmap](ROADMAP.md)
+- [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Contact](CONTACT.md)
+- [License](LICENSE.md)
+
+## Role in the ecosystem
 
 | Layer | Package | Responsibility |
 | :--- | :--- | :--- |
-| **Kernel** | `ugarit/framework` | Core service container and foundation lifecycle |
-| **Artifact** | `ugarit-artifacts/i18n` | Autonomous internationalization, locales & translations |
+| **Kernel** | `ugarit/framework` | Container, schema builder, capability and feature pipeline, translatable models |
+| **Artifact** | `ugarit-artifacts/i18n` | Languages, locales, and the database locale resolver |
+| **Artifact** | `ugarit-artifacts/geography` | Territorial hierarchy. `locales.country_id` points at `countries` |
 
----
+`art.php` requires nothing. Geography requires the capability `i18n.translations`.
 
-## Core Capabilities
+## Capabilities
 
-* **`locales`**: Multi-locale registration, directional resolution (`RTL`/`LTR`), regional variants, and active locale detection.
-* **`languages`**: Comprehensive ISO-639 language catalog with native and international naming.
-* **`translations`**: Dynamic multilingual entity translation via `HasTranslatableAttributes` trait and dictionary persistence.
+Declared in `art.php`:
 
----
+| Slug | What the tables and the resolver store today |
+| :--- | :--- |
+| `languages` | ISO-sized language code, native name, LTR flag, translated name |
+| `locales` | A language, optionally a country. The code is `ar` or `ar-SA`. One locale is the default |
+| `translations` | `DatabaseLocaleResolver`: translation tables store `locale_id`, and only active locales are accepted for input |
 
-## Architecture Mapping
+The structural diagram, columns, keys, and delete rules are in [SCHEMA.md](SCHEMA.md).
 
-| Layer | Namespace / Directory | Responsibility |
+## Routes
+
+Registered from `routes/web.php` with `web` and `auth` middleware.
+
+| Kind | Path | Purpose |
 | :--- | :--- | :--- |
-| **Contracts** | `src/Contracts/` | Interface specifications for mockability |
-| **DTOs** | `src/DTOs/` | Immutable typed input and output data shapes |
-| **UseCases (Operations)** | `src/Services/UseCases/` | Discrete single-purpose operations |
-| **Composite Services** | `src/Services/` | Multi-operation composition workflows |
-| **Outcomes** | `src/Outcomes/` | Standardized result envelopes (replaces Response) |
-| **Signals** | `src/Signals/` | Domain occurrence notifications (replaces Event) |
-| **Repositories** | `src/Repositories/` | Data source boundary; maps Models to DTOs |
-| **Responders** | `src/Http/Responders/` | Transport adapters (JSON, Inertia, CLI) |
-| **Controllers** | `src/Http/Controllers/` | Input dispatchers; zero business rules |
+| **GET** | `/settings/locale` | Active locales for the preference form |
+| **POST** | `/settings/locale` | Store the chosen locale code in the session and a forever cookie |
+| **GET** | `/panel/artifact/i18n` | Artifact summary |
+| **RESOURCE** | `…/language`, `…/locale` | Capability CRUD |
+| **RESOURCE** | `…/language-feature`, `…/locale-feature` (`store`, `update`) | Save the record and its translations in one transaction |
+| **RESOURCE** | `…/{record}/{entity}-translation` (`store`, `update`, `destroy`) | One locale at a time |
 
----
-
-## Quick Start
-
-Require the artifact within your Ugarit application:
+## Quick start
 
 ```bash
-composer require "ugarit-artifacts/i18n:^1.00.00"
-```
-
-The artifact self-registers via `art.php` and its service provider. Run migrations:
-
-```bash
+composer require "ugarit-artifacts/i18n:^2.00.00"
 php scribe migrate
 ```
 
----
+See [Installation](INSTALLATION.md).
 
-## License & Authorship
+## License
 
-Developed under the leadership of **Muath R Abu Ouda** (Vision Leader of Ugarit). Licensed under the [MIT License](LICENSE.md).
+MIT. See [LICENSE.md](LICENSE.md). Maintained by **Muath R Abu Ouda**.

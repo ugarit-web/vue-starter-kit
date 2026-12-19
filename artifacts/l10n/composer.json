@@ -1,0 +1,32 @@
+{
+    "name": "ugarit-artifacts/l10n",
+    "description": "Regional localization, locale resolution, language file management, and regional formatting overrides",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Muath R Abu Ouda",
+            "email": "muathrabuouda@hotmail.com",
+            "role": "Vision Leader of Ugarit"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "ugarit/framework": "^1.04.04",
+        "ugarit-artifacts/i18n": "^2.00.06"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ugarit\\Artifacts\\L10n\\": "src/",
+            "Ugarit\\Artifacts\\L10n\\Database\\Factories\\": "database/factories/",
+            "Ugarit\\Artifacts\\L10n\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "extra": {
+        "ugarit": {
+            "providers": [
+                "Ugarit\\Artifacts\\L10n\\Providers\\L10nServiceProvider"
+            ]
+        }
+    }
+}

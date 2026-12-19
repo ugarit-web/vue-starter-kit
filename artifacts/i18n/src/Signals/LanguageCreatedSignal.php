@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Ugarit\Artifacts\I18n\Signals;
 
-use Ugarit\Artifacts\I18n\DTOs\LanguageDTO;
+use Ugarit\Artifacts\I18n\Models\Language;
 
 /**
  * Class LanguageCreatedSignal
@@ -14,11 +14,11 @@ use Ugarit\Artifacts\I18n\DTOs\LanguageDTO;
 readonly class LanguageCreatedSignal
 {
     /**
-     * Initialize the signal with the created language DTO.
+     * Initialize the signal with the created language.
      *
-     * @param  LanguageDTO  $language  The language DTO instance.
+     * @param  Language  $language  The created language.
      */
     public function __construct(
-        public LanguageDTO $language
+        public Language $language
     ) {}
 }

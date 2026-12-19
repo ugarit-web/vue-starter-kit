@@ -50,9 +50,9 @@ return [
      * domain. Registering them here permits custom model extensions and bindings.
      */
     'models' => [
-        'locale' => \Ugarit\Artifacts\I18n\Models\Locale::class,
+        'locale' => \Ugarit\Artifacts\L10n\Models\Locale::class,
         'language' => \Ugarit\Artifacts\I18n\Models\Language::class,
-        'translation' => \Ugarit\Artifacts\I18n\Models\Translation::class,
+        'country' => \Ugarit\Artifacts\Geography\Models\Country::class,
     ],
 
     /**
@@ -66,43 +66,50 @@ return [
     'tables' => [
         'locales' => env('UGARIT_I18N_LOCALES_TABLE', 'locales'),
         'languages' => env('UGARIT_I18N_LANGUAGES_TABLE', 'languages'),
-        'translations' => env('UGARIT_I18N_TRANSLATIONS_TABLE', 'translations'),
     ],
 
     /**
      * --------------------------------------------------------------------------
-     * Default Regional & Language Resolution
+     * Application & Default Locale Resolution
      * --------------------------------------------------------------------------
      *
-     * Default and fallback language identifiers utilized across the application.
+     * Core locale parameters governing runtime translation, fallback cascades,
+     * and database seed localization.
      */
-    'defaults' => [
-        /**
-         * Primary application locale code (ISO 639-1 / BCP 47).
-         */
-        'locale' => env('UGARIT_LOCALE', 'ar'),
-
-        /**
-         * Fallback locale code when translations in primary locale are missing.
-         */
-        'fallback_locale' => env('UGARIT_FALLBACK_LOCALE', 'en'),
-
-        /**
-         * Default text reading direction ('rtl' or 'ltr').
-         */
-        'direction' => 'rtl',
-
-        /**
-         * Default script code (ISO 15924).
-         */
-        'script' => 'Arab',
-    ],
+    'locale' => env('APP_LOCALE', env('UGARIT_LOCALE', 'ar')),
+    'fallback_locale' => env('APP_FALLBACK_LOCALE', env('UGARIT_FALLBACK_LOCALE', 'en')),
+    'faker_locale' => env('APP_FAKER_LOCALE', 'ar_SA'),
+    'default_locale' => env('APP_DEFAULT_LOCALE', env('APP_LOCALE', 'ar')),
 
     /**
-     * Backward-compatible aliases for locale resolution.
+     * Multilingual mode toggle.
+     *
+     * true  -> multi-language mode: locale detection and switching are active.
+     * false -> single-language mode: the application runs strictly in the default locale.
      */
-    'default_locale' => env('UGARIT_LOCALE', 'ar'),
-    'fallback_locale' => env('UGARIT_FALLBACK_LOCALE', 'en'),
+    'multilingual' => (bool) env('APP_MULTILINGUAL', true),
+
+    /**
+     * The service translatable models use to map locale codes ("ar", "en") to
+     * what translation tables store.
+     */
+    'resolver' => env('APP_LOCALE_RESOLVER'),
+
+    /**
+     * Translation storage strategy ('id' stores locale_id, 'code' stores locale code).
+     */
+    'storage' => env('APP_LOCALE_STORAGE', 'id'),
+
+    /**
+     * Regional defaults.
+     */
+    'defaults' => [
+        'locale' => env('APP_LOCALE', env('UGARIT_LOCALE', 'ar')),
+        'fallback_locale' => env('APP_FALLBACK_LOCALE', env('UGARIT_FALLBACK_LOCALE', 'en')),
+        'faker_locale' => env('APP_FAKER_LOCALE', 'ar_SA'),
+        'direction' => 'rtl',
+        'script' => 'Arab',
+    ],
 
     /**
      * --------------------------------------------------------------------------
@@ -113,6 +120,30 @@ return [
      * in the application.
      */
     'supported_locales' => [
+        'ar' => [
+            'code' => 'ar',
+            'name' => 'Arabic',
+            'native' => 'العربية',
+            'direction' => 'rtl',
+            'script' => 'Arab',
+            'regional' => 'ar_SA',
+            'flag' => '🇸🇦',
+        ],
+        'en' => [
+            'code' => 'en',
+            'name' => 'English',
+            'native' => 'English',
+            'direction' => 'ltr',
+            'script' => 'Latn',
+            'regional' => 'en_US',
+            'flag' => '🇺🇸',
+        ],
+    ],
+
+    /**
+     * Backward-compatible alias for supported locales.
+     */
+    'available_locales' => [
         'ar' => [
             'code' => 'ar',
             'name' => 'Arabic',
@@ -246,11 +277,9 @@ return [
      * Defines the master modular entrypoint seeder and individual table seeders.
      */
     'seeders' => [
-        'entrypoint' => \Ugarit\Artifacts\I18n\Database\Seeders\I18nDatabaseSeeder::class,
         'tables' => [
             'languages' => \Ugarit\Artifacts\I18n\Database\Seeders\LanguageSeeder::class,
-            'locales' => \Ugarit\Artifacts\I18n\Database\Seeders\LocaleSeeder::class,
-            'translations' => \Ugarit\Artifacts\I18n\Database\Seeders\TranslationSeeder::class,
+            'locales' => \Ugarit\Artifacts\L10n\Database\Seeders\LocaleSeeder::class,
         ],
     ],
 ];
