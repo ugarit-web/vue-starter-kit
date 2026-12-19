@@ -1,0 +1,31 @@
+{
+    "name": "ugarit-artifacts/cache",
+    "description": "Database cache store and distributed atomic locks",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Muath R Abu Ouda",
+            "email": "muathrabuouda@hotmail.com",
+            "role": "Vision Leader of Ugarit"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "ugarit/framework": "^1.04.04"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ugarit\\Artifacts\\Cache\\": "src/",
+            "Ugarit\\Artifacts\\Cache\\Database\\Factories\\": "database/factories/",
+            "Ugarit\\Artifacts\\Cache\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "extra": {
+        "ugarit": {
+            "providers": [
+                "Ugarit\\Artifacts\\Cache\\Providers\\CacheServiceProvider"
+            ]
+        }
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "name": "ugarit-artifacts/queues",
+    "description": "Asynchronous job queues, job batches, and failed job tracking",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Muath R Abu Ouda",
+            "email": "muathrabuouda@hotmail.com",
+            "role": "Vision Leader of Ugarit"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "ugarit/framework": "^1.04.04"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ugarit\\Artifacts\\Queues\\": "src/",
+            "Ugarit\\Artifacts\\Queues\\Database\\Factories\\": "database/factories/",
+            "Ugarit\\Artifacts\\Queues\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "extra": {
+        "ugarit": {
+            "providers": [
+                "Ugarit\\Artifacts\\Queues\\Providers\\QueuesServiceProvider"
+            ]
+        }
+    }
+}
