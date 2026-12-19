@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Auth;
 
-use App\Models\User;
+use Apps\Auth\Models\User;
 use Heritage\Auth\Notifications\VerifyEmail;
 use Heritage\Foundation\Testing\RefreshDatabase;
 use Heritage\Support\Facades\Notification;

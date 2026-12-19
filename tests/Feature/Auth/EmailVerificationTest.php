@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Auth;
 
-use App\Models\User;
+use Apps\Auth\Models\User;
 use Heritage\Auth\Events\Verified;
 use Heritage\Foundation\Testing\RefreshDatabase;
 use Heritage\Support\Facades\Event;

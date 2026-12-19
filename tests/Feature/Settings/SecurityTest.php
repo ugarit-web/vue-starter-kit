@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Settings;
 
-use App\Models\User;
+use Apps\Auth\Models\User;
 use Heritage\Foundation\Testing\RefreshDatabase;
 use Heritage\Support\Facades\Hash;
 use Inertia\Testing\AssertableInertia as Assert;
