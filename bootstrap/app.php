@@ -1,7 +1,9 @@
 <?php
 
-use App\Http\Middleware\HandleAppearance;
-use App\Http\Middleware\HandleInertiaRequests;
+declare(strict_types=1);
+
+use Apps\Panel\Http\Middleware\HandleAppearance;
+use Apps\Panel\Http\Middleware\HandleInertiaRequests;
 use Heritage\Foundation\Application;
 use Heritage\Foundation\Configuration\Exceptions;
 use Heritage\Foundation\Configuration\Middleware;

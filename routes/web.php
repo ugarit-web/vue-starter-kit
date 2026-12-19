@@ -1,11 +1,20 @@
 <?php
 
-use Heritage\Support\Facades\Route;
+declare(strict_types=1);
 
-Route::inertia('/', 'web/Welcome')->name('home');
+/*
+|--------------------------------------------------------------------------
+| Multi-Surface Web Routing Dispatcher
+|--------------------------------------------------------------------------
+| Coordinates independent application delivery surfaces:
+| 1. apps/web   - Public website & landing page
+| 2. apps/panel - Authenticated dashboard & user settings
+| 3. apps/auth  - Authentication & WebAuthn discovery endpoints
+*/
 
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'panel/Dashboard')->name('dashboard');
-});
+require base_path('apps/web/routes/web.php');
+require base_path('apps/panel/routes/web.php');
 
-require __DIR__.'/settings.php';
+if (file_exists(base_path('apps/auth/routes/web.php'))) {
+    require base_path('apps/auth/routes/web.php');
+}

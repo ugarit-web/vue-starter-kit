@@ -1,9 +1,13 @@
 <?php
 
-use App\Providers\AppServiceProvider;
-use App\Providers\FortifyServiceProvider;
+declare(strict_types=1);
+
+use Apps\Auth\Providers\AuthAppServiceProvider;
+use Apps\Panel\Providers\PanelAppServiceProvider;
+use Apps\Web\Providers\WebAppServiceProvider;
 
 return [
-    AppServiceProvider::class,
-    FortifyServiceProvider::class,
+    WebAppServiceProvider::class,
+    PanelAppServiceProvider::class,
+    AuthAppServiceProvider::class,
 ];
