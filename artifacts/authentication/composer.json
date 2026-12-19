@@ -1,0 +1,29 @@
+{
+    "name": "ugarit-artifacts/authentication",
+    "description": "Two-Factor Authentication (2FA) and WebAuthn Passkeys persistence extensions for Ugarit Starter Kits",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Muath R Abu Ouda",
+            "email": "muathrabuouda@hotmail.com",
+            "role": "Vision Leader of Ugarit"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "ugarit/framework": "^1.05.00"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ugarit\\Artifacts\\Authentication\\": "src/"
+        }
+    },
+    "extra": {
+        "ugarit": {
+            "providers": [
+                "Ugarit\\Artifacts\\Authentication\\Providers\\AuthenticationServiceProvider"
+            ]
+        }
+    }
+}

@@ -1,19 +1,35 @@
 <?php
 
-namespace Database\Factories;
+declare(strict_types=1);
 
-use App\Models\User;
+namespace Ugarit\Artifacts\Authentication\Database\Factories;
+
+use Apps\Auth\Models\User;
 use Heritage\Database\Eloquent\Factories\Factory;
 use Heritage\Support\Facades\Hash;
 use Heritage\Support\Str;
 
 /**
+ * Class UserFactory
+ *
+ * Factory for generating authenticated starter-kit User instances with optional
+ * Two-Factor Authentication and email verification states.
+ *
  * @extends Factory<User>
  */
 class UserFactory extends Factory
 {
     /**
-     * The current password being used by the factory.
+     * The model that this factory corresponds to.
+     *
+     * @var class-string<\Apps\Auth\Models\User>
+     */
+    protected $model = User::class;
+
+    /**
+     * The current cached password hash being used by the factory.
+     *
+     * @var string|null
      */
     protected static ?string $password;
 
@@ -40,6 +56,8 @@ class UserFactory extends Factory
 
     /**
      * Indicate that the model's email address should be unverified.
+     *
+     * @return static
      */
     public function unverified(): static
     {
@@ -50,6 +68,8 @@ class UserFactory extends Factory
 
     /**
      * Indicate that the model has two-factor authentication configured.
+     *
+     * @return static
      */
     public function withTwoFactor(): static
     {
