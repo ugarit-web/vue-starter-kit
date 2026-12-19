@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Ugarit\Artifacts\Authentication\Database\Factories;
 
 use Apps\Auth\Models\User;
-use Heritage\Database\Eloquent\Factories\Factory;
 use Heritage\Support\Facades\Hash;
 use Heritage\Support\Str;
+use Ugarit\Artifacts\Users\Database\Factories\UserFactory as BaseUserFactory;
 
 /**
  * Class UserFactory
@@ -15,9 +15,9 @@ use Heritage\Support\Str;
  * Factory for generating authenticated starter-kit User instances with optional
  * Two-Factor Authentication and email verification states.
  *
- * @extends Factory<User>
+ * @extends BaseUserFactory
  */
-class UserFactory extends Factory
+class UserFactory extends BaseUserFactory
 {
     /**
      * The model that this factory corresponds to.
