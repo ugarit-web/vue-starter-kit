@@ -112,7 +112,7 @@ return Chisel::script(__DIR__)
         then: function (Chisel $c) use ($paths) {
             $c->files(
                 'config/fortify.php',
-                'app/Providers/FortifyServiceProvider.php',
+                'apps/auth/src/Providers/AuthAppServiceProvider.php',
                 $paths['login'],
                 $paths['welcome'],
             )->removeSectionMarkers('registration');
@@ -121,14 +121,14 @@ return Chisel::script(__DIR__)
             $c->file('config/fortify.php')->removeSection('registration');
 
             $c->files(
-                'app/Providers/FortifyServiceProvider.php',
+                'apps/auth/src/Providers/AuthAppServiceProvider.php',
                 $paths['login'],
                 $paths['welcome'],
             )->removeSection('registration');
 
             $c->files(
-                'app/Actions/Fortify/CreateNewUser.php',
-                'app/Http/Responses/RegisterResponse.php',
+                'apps/auth/src/Actions/Fortify/CreateNewUser.php',
+                'apps/auth/src/Http/Responses/RegisterResponse.php',
                 $paths['register'],
                 'tests/Feature/Auth/RegistrationTest.php',
             )->delete();
@@ -141,22 +141,22 @@ return Chisel::script(__DIR__)
             $c->files(
                 'config/fortify.php',
                 $paths['profile'],
-                'app/Providers/FortifyServiceProvider.php',
+                'apps/auth/src/Providers/AuthAppServiceProvider.php',
             )->removeSectionMarkers('email-verification');
         },
         else: function (Chisel $c) use ($paths) {
-            $c->php('app/Models/User.php')
+            $c->php('apps/auth/src/Models/User.php')
                 ->removeImport('Heritage\Contracts\Auth\MustVerifyEmail')
                 ->removeInterface('MustVerifyEmail');
 
             $c->files(
                 'config/fortify.php',
-                'app/Providers/FortifyServiceProvider.php',
+                'apps/auth/src/Providers/AuthAppServiceProvider.php',
                 $paths['profile'],
             )->removeSection('email-verification');
 
             $c->files(
-                'app/Http/Responses/VerifyEmailResponse.php',
+                'apps/auth/src/Http/Responses/VerifyEmailResponse.php',
                 $paths['verify_email'],
                 'tests/Feature/Auth/EmailVerificationTest.php',
                 'tests/Feature/Auth/VerificationNotificationTest.php',
@@ -168,26 +168,26 @@ return Chisel::script(__DIR__)
         '2fa',
         then: function (Chisel $c) use ($paths) {
             $c->files(
-                'app/Models/User.php',
-                'database/factories/UserFactory.php',
+                'apps/auth/src/Models/User.php',
+                'artifacts/authentication/database/factories/UserFactory.php',
                 $paths['security'],
                 $paths['auth_types'],
                 'config/fortify.php',
-                'app/Providers/FortifyServiceProvider.php',
-                'app/Http/Controllers/Settings/SecurityController.php',
+                'apps/auth/src/Providers/AuthAppServiceProvider.php',
+                'apps/panel/src/Http/Controllers/Settings/SecurityController.php',
             )->removeSectionMarkers('2fa');
         },
         else: function (Chisel $c) use ($paths) {
-            $c->php('app/Models/User.php')
+            $c->php('apps/auth/src/Models/User.php')
                 ->removeImport('Ugarit\Fortify\TwoFactorAuthenticatable')
                 ->removeTrait('TwoFactorAuthenticatable');
 
             $c->files(
-                'app/Models/User.php',
-                'database/factories/UserFactory.php',
+                'apps/auth/src/Models/User.php',
+                'artifacts/authentication/database/factories/UserFactory.php',
                 'config/fortify.php',
-                'app/Providers/FortifyServiceProvider.php',
-                'app/Http/Controllers/Settings/SecurityController.php',
+                'apps/auth/src/Providers/AuthAppServiceProvider.php',
+                'apps/panel/src/Http/Controllers/Settings/SecurityController.php',
                 $paths['security'],
                 $paths['auth_types'],
             )->removeSection('2fa');
@@ -199,7 +199,7 @@ return Chisel::script(__DIR__)
             $c->files(...[
                 $paths['two_factor_challenge'],
                 ...$paths['two_factor_files'],
-                'database/migrations/2025_08_14_170933_add_two_factor_columns_to_users_table.php',
+                'artifacts/authentication/database/migrations/2026_11_05_194100_add_two_factor_columns_to_users_table.php',
                 'tests/Feature/Auth/TwoFactorChallengeTest.php',
             ])->delete();
         },
@@ -210,9 +210,9 @@ return Chisel::script(__DIR__)
         then: function (Chisel $c) use ($paths) {
             $c->files(
                 'config/fortify.php',
-                'app/Providers/FortifyServiceProvider.php',
-                'app/Http/Controllers/Settings/SecurityController.php',
-                'routes/settings.php',
+                'apps/auth/src/Providers/AuthAppServiceProvider.php',
+                'apps/panel/src/Http/Controllers/Settings/SecurityController.php',
+                'apps/panel/routes/settings.php',
                 'tests/Feature/Auth/AuthenticationTest.php',
                 'tests/Feature/Settings/SecurityTest.php',
                 $paths['auth_types'],
@@ -222,7 +222,7 @@ return Chisel::script(__DIR__)
             )->removeSectionMarkers('passkeys');
         },
         else: function (Chisel $c) use ($paths) {
-            $c->php('app/Models/User.php')
+            $c->php('apps/auth/src/Models/User.php')
                 ->removeImport('Ugarit\Fortify\PasskeyAuthenticatable')
                 ->removeImport('Ugarit\Fortify\Contracts\PasskeyUser')
                 ->removeTrait('PasskeyAuthenticatable')
@@ -230,9 +230,9 @@ return Chisel::script(__DIR__)
 
             $c->files(
                 'config/fortify.php',
-                'app/Providers/FortifyServiceProvider.php',
-                'app/Http/Controllers/Settings/SecurityController.php',
-                'routes/settings.php',
+                'apps/auth/src/Providers/AuthAppServiceProvider.php',
+                'apps/panel/src/Http/Controllers/Settings/SecurityController.php',
+                'apps/panel/routes/settings.php',
                 'tests/Feature/Auth/AuthenticationTest.php',
                 'tests/Feature/Settings/SecurityTest.php',
                 $paths['auth_types'],
@@ -245,8 +245,8 @@ return Chisel::script(__DIR__)
 
             $c->files(...[
                 ...$paths['passkey_files'],
-                'app/Http/Responses/PasskeyLoginResponse.php',
-                'database/migrations/2024_01_01_000000_create_passkeys_table.php',
+                'apps/auth/src/Http/Responses/PasskeyLoginResponse.php',
+                'artifacts/authentication/database/migrations/2026_11_05_194000_create_passkeys_table.php',
             ])->delete();
         },
     )
@@ -267,8 +267,8 @@ return Chisel::script(__DIR__)
         'password-confirmation',
         then: function (Chisel $c) {
             $c->files(
-                'app/Providers/FortifyServiceProvider.php',
-                'routes/settings.php',
+                'apps/auth/src/Providers/AuthAppServiceProvider.php',
+                'apps/panel/routes/settings.php',
                 'tests/Feature/Settings/SecurityTest.php',
             )->removeSectionMarkers('password-confirmation');
         },
@@ -277,8 +277,8 @@ return Chisel::script(__DIR__)
                 ->replace("'confirmPassword' => true,", "'confirmPassword' => false,");
 
             $c->files(
-                'app/Providers/FortifyServiceProvider.php',
-                'routes/settings.php',
+                'apps/auth/src/Providers/AuthAppServiceProvider.php',
+                'apps/panel/routes/settings.php',
                 'tests/Feature/Settings/SecurityTest.php',
             )->removeSection('password-confirmation');
 
@@ -300,7 +300,7 @@ return Chisel::script(__DIR__)
         }
 
         $c->files(
-            'app/Console/Commands/InstallFeaturesCommand.php',
+            'apps/panel/src/Console/Commands/InstallFeaturesCommand.php',
             'chisel.php',
             'chisel-paths.php',
         )->delete();

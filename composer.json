@@ -1,154 +1,159 @@
 {
-    "$schema": "https://getcomposer.org/schema.json",
-    "name": "ugarit/vue-starter-kit",
-    "type": "project",
-    "description": "The skeleton application for the Ugarit framework.",
-    "keywords": [
-        "ugarit",
-        "framework"
-    ],
-    "license": "MIT",
-    "require": {
-        "php": "^8.3",
-        "ugarit/chisel": "^1.00.00",
-        "ugarit/fortify": "^1.00.00",
-        "ugarit/framework": "^1.05.02",
-        "ugarit/tinker": "^1.00.00",
-        "ugarit/wayfinder": "^1.00.00",
-        "ugarit/inertia": "^1.00.03"
-    },
-    "require-dev": {
-        "fakerphp/faker": "^1.24",
-        "ugarit/pail": "^1.00.00",
-        "ugarit/pao": "^1.00.00",
-        "ugarit/pint": "^1.00.07",
-        "ugarit/sail": "^1.00.00",
-        "mockery/mockery": "^1.6",
-        "nunomaduro/collision": "^8.9.3",
-        "phpunit/phpunit": "^12.5.23",
-        "ugaritco/ugaritstan": "^3.13.0"
-    },
-    "autoload": {
-        "psr-4": {
-            "Apps\\Auth\\": "apps/auth/src/",
-            "Apps\\Panel\\": "apps/panel/src/",
-            "Apps\\Web\\": "apps/web/src/",
-            "Ugarit\\Artifacts\\Authentication\\": "artifacts/authentication/src/",
-            "Ugarit\\Artifacts\\Authentication\\Database\\Factories\\": "artifacts/authentication/database/factories/",
-            "Ugarit\\Artifacts\\Cache\\": "artifacts/cache/src/",
-            "Ugarit\\Artifacts\\Geography\\": "artifacts/geography/src/",
-            "Ugarit\\Artifacts\\Geography\\Database\\Factories\\": "artifacts/geography/database/factories/",
-            "Ugarit\\Artifacts\\Geography\\Database\\Seeders\\": "artifacts/geography/database/seeders/",
-            "Ugarit\\Artifacts\\I18n\\": "artifacts/i18n/src/",
-            "Ugarit\\Artifacts\\I18n\\Database\\Factories\\": "artifacts/i18n/database/factories/",
-            "Ugarit\\Artifacts\\I18n\\Database\\Seeders\\": "artifacts/i18n/database/seeders/",
-            "Ugarit\\Artifacts\\L10n\\": "artifacts/l10n/src/",
-            "Ugarit\\Artifacts\\L10n\\Database\\Factories\\": "artifacts/l10n/database/factories/",
-            "Ugarit\\Artifacts\\L10n\\Database\\Seeders\\": "artifacts/l10n/database/seeders/",
-            "Ugarit\\Artifacts\\Queues\\": "artifacts/queues/src/",
-            "Ugarit\\Artifacts\\Users\\": "artifacts/users/src/",
-            "Ugarit\\Artifacts\\Users\\Database\\Factories\\": "artifacts/users/database/factories/",
-            "Ugarit\\Artifacts\\Users\\Database\\Seeders\\": "artifacts/users/database/seeders/"
-        }
-    },
-    "autoload-dev": {
-        "psr-4": {
-            "Tests\\": "tests/"
-        }
-    },
-    "scripts": {
-        "setup": [
-            "composer install",
-            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
-            "@php scribe key:generate",
-            "@php scribe migrate --force",
-            "npm install",
-            "npm run build"
-        ],
-        "dev": [
-            "Composer\\Config::disableProcessTimeout",
-            "@php scribe dev"
-        ],
-        "lint": [
-            "pint --parallel"
-        ],
-        "lint:check": [
-            "pint --parallel --test"
-        ],
-        "ci:check": [
-            "Composer\\Config::disableProcessTimeout",
-            "npm run check",
-            "npm run types:check",
-            "@test"
-        ],
-        "types:check": [
-            "phpstan analyse --memory-limit=512M"
-        ],
-        "test": [
-            "@php scribe config:clear --ansi",
-            "@lint:check",
-            "@types:check",
-            "@php scribe test"
-        ],
-        "post-autoload-dump": [
-            "Heritage\\Foundation\\ComposerScripts::postAutoloadDump",
-            "@php scribe package:discover --ansi"
-        ],
-        "post-update-cmd": [
-            "@php scribe install:features --ansi",
-            "@php scribe vendor:publish --tag=ugarit-assets --ansi --force"
-        ],
-        "post-root-package-install": [
-            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
-        ],
-        "post-create-project-cmd": [
-            "@php scribe key:generate --ansi",
-            "@php -r \"is_dir('storage/database') || mkdir('storage/database', 0755, true); file_exists('storage/database/database.sqlite') || touch('storage/database/database.sqlite');\"",
-            "@php scribe migrate --graceful --ansi"
-        ],
-        "pre-package-uninstall": [
-            "Heritage\\Foundation\\ComposerScripts::prePackageUninstall"
-        ]
-    },
-    "extra": {
-        "ugarit": {
-            "dont-discover": [],
-            "installer": {
-                "post-create-project": [
-                    "@php scribe install:features --ansi"
-                ]
-            }
-        }
-    },
-    "config": {
-        "preferred-install": "dist",
-        "sort-packages": true,
-        "allow-plugins": {
-            "pestphp/pest-plugin": true,
-            "php-http/discovery": true
-        }
-    },
-    "minimum-stability": "stable",
-    "prefer-stable": true,
-    "authors": [
-        {
-            "name": "Muath R Abu Ouda",
-            "email": "muathrabuouda@hotmail.com",
-            "role": "Vision Leader of Ugarit"
-        },
-        {
-            "name": "Taylor Otwell",
-            "email": "taylor@laravel.com",
-            "role": "Original Creator & Primary Developer"
-        }
-    ],
-    "repositories": [
-        {
-            "type": "path",
-            "url": "artifacts/*",
-            "options": {
-                "symlink": true
-            }
-        }
-    ]
+    "$schema":  "https://getcomposer.org/schema.json",
+    "name":  "ugarit/vue-starter-kit",
+    "type":  "project",
+    "description":  "The skeleton application for the Ugarit framework.",
+    "keywords":  [
+                     "ugarit",
+                     "framework"
+                 ],
+    "license":  "MIT",
+    "require":  {
+                    "php":  "^8.3",
+                    "ugarit/chisel":  "^1.00.00",
+                    "ugarit/fortify":  "^1.00.00",
+                    "ugarit/framework":  "^1.05.02",
+                    "ugarit/tinker":  "^1.00.00",
+                    "ugarit/wayfinder":  "^1.00.00",
+                    "ugarit/inertia":  "^1.00.03"
+                },
+    "require-dev":  {
+                        "fakerphp/faker":  "^1.24",
+                        "ugarit/pail":  "^1.00.00",
+                        "ugarit/pao":  "^1.00.00",
+                        "ugarit/pint":  "^1.00.07",
+                        "ugarit/sail":  "^1.00.00",
+                        "mockery/mockery":  "^1.6",
+                        "nunomaduro/collision":  "^8.9.3",
+                        "phpunit/phpunit":  "^12.5.23",
+                        "ugaritco/ugaritstan":  "^3.13.0"
+                    },
+    "autoload":  {
+                     "psr-4":  {
+                                   "Apps\\Auth\\":  "apps/auth/src/",
+                                   "Apps\\Panel\\":  "apps/panel/src/",
+                                   "Apps\\Web\\":  "apps/web/src/",
+                                   "Ugarit\\Artifacts\\Authentication\\":  "artifacts/authentication/src/",
+                                   "Ugarit\\Artifacts\\Authentication\\Database\\Factories\\":  "artifacts/authentication/database/factories/",
+                                   "Ugarit\\Artifacts\\Cache\\":  "artifacts/cache/src/",
+                                   "Ugarit\\Artifacts\\Geography\\":  "artifacts/geography/src/",
+                                   "Ugarit\\Artifacts\\Geography\\Database\\Factories\\":  "artifacts/geography/database/factories/",
+                                   "Ugarit\\Artifacts\\Geography\\Database\\Seeders\\":  "artifacts/geography/database/seeders/",
+                                   "Ugarit\\Artifacts\\I18n\\":  "artifacts/i18n/src/",
+                                   "Ugarit\\Artifacts\\I18n\\Database\\Factories\\":  "artifacts/i18n/database/factories/",
+                                   "Ugarit\\Artifacts\\I18n\\Database\\Seeders\\":  "artifacts/i18n/database/seeders/",
+                                   "Ugarit\\Artifacts\\L10n\\":  "artifacts/l10n/src/",
+                                   "Ugarit\\Artifacts\\L10n\\Database\\Factories\\":  "artifacts/l10n/database/factories/",
+                                   "Ugarit\\Artifacts\\L10n\\Database\\Seeders\\":  "artifacts/l10n/database/seeders/",
+                                   "Ugarit\\Artifacts\\Queues\\":  "artifacts/queues/src/",
+                                   "Ugarit\\Artifacts\\Users\\":  "artifacts/users/src/",
+                                   "Ugarit\\Artifacts\\Users\\Database\\Factories\\":  "artifacts/users/database/factories/",
+                                   "Ugarit\\Artifacts\\Users\\Database\\Seeders\\":  "artifacts/users/database/seeders/",
+                                   "Ugarit\\Artifacts\\Teams\\":  "artifacts/teams/src/",
+                                   "Ugarit\\Artifacts\\Teams\\Database\\Factories\\":  "artifacts/teams/database/factories/",
+                                   "Ugarit\\Artifacts\\Teams\\Database\\Seeders\\":  "artifacts/teams/database/seeders/"
+                               }
+                 },
+    "autoload-dev":  {
+                         "psr-4":  {
+                                       "Tests\\":  "tests/"
+                                   }
+                     },
+    "scripts":  {
+                    "setup":  [
+                                  "composer install",
+                                  "@php -r \"file_exists(\u0027.env\u0027) || copy(\u0027.env.example\u0027, \u0027.env\u0027);\"",
+                                  "@php scribe key:generate",
+                                  "@php scribe migrate --force",
+                                  "npm install",
+                                  "npm run build"
+                              ],
+                    "dev":  [
+                                "Composer\\Config::disableProcessTimeout",
+                                "@php scribe dev"
+                            ],
+                    "lint":  [
+                                 "pint --parallel"
+                             ],
+                    "lint:check":  [
+                                       "pint --parallel --test"
+                                   ],
+                    "ci:check":  [
+                                     "Composer\\Config::disableProcessTimeout",
+                                     "npm run check",
+                                     "npm run types:check",
+                                     "@test"
+                                 ],
+                    "types:check":  [
+                                        "phpstan analyse --memory-limit=512M"
+                                    ],
+                    "test":  [
+                                 "@php scribe config:clear --ansi",
+                                 "@lint:check",
+                                 "@types:check",
+                                 "@php scribe test"
+                             ],
+                    "post-autoload-dump":  [
+                                               "Heritage\\Foundation\\ComposerScripts::postAutoloadDump",
+                                               "@php scribe package:discover --ansi"
+                                           ],
+                    "post-update-cmd":  [
+                                            "@php scribe install:features --ansi",
+                                            "@php scribe vendor:publish --tag=ugarit-assets --ansi --force"
+                                        ],
+                    "post-root-package-install":  [
+                                                      "@php -r \"file_exists(\u0027.env\u0027) || copy(\u0027.env.example\u0027, \u0027.env\u0027);\""
+                                                  ],
+                    "post-create-project-cmd":  [
+                                                    "@php scribe key:generate --ansi",
+                                                    "@php -r \"is_dir(\u0027storage/database\u0027) || mkdir(\u0027storage/database\u0027, 0755, true); file_exists(\u0027storage/database/database.sqlite\u0027) || touch(\u0027storage/database/database.sqlite\u0027);\"",
+                                                    "@php scribe migrate --graceful --ansi"
+                                                ],
+                    "pre-package-uninstall":  [
+                                                  "Heritage\\Foundation\\ComposerScripts::prePackageUninstall"
+                                              ]
+                },
+    "extra":  {
+                  "ugarit":  {
+                                 "dont-discover":  [
+
+                                                   ],
+                                 "installer":  {
+                                                   "post-create-project":  [
+                                                                               "@php scribe install:features --ansi"
+                                                                           ]
+                                               }
+                             }
+              },
+    "config":  {
+                   "preferred-install":  "dist",
+                   "sort-packages":  true,
+                   "allow-plugins":  {
+                                         "pestphp/pest-plugin":  true,
+                                         "php-http/discovery":  true
+                                     }
+               },
+    "minimum-stability":  "stable",
+    "prefer-stable":  true,
+    "authors":  [
+                    {
+                        "name":  "Muath R Abu Ouda",
+                        "email":  "muathrabuouda@hotmail.com",
+                        "role":  "Vision Leader of Ugarit"
+                    },
+                    {
+                        "name":  "Taylor Otwell",
+                        "email":  "taylor@laravel.com",
+                        "role":  "Original Creator \u0026 Primary Developer"
+                    }
+                ],
+    "repositories":  [
+                         {
+                             "type":  "path",
+                             "url":  "artifacts/*",
+                             "options":  {
+                                             "symlink":  true
+                                         }
+                         }
+                     ]
 }
