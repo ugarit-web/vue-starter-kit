@@ -51,10 +51,7 @@ return [
     |
     */
 
-    'providers' => [
-        // Ugarit\Artifacts\Geography\Providers\GeographyServiceProvider::class,
-        // Ugarit\Artifacts\I18n\Providers\I18nServiceProvider::class,
-    ],
+    'providers' => [],
 
     /*
     |--------------------------------------------------------------------------
@@ -67,8 +64,31 @@ return [
     */
 
     'artifacts' => [
+        'cache' => true,
         'i18n' => true,
+        'l10n' => true,
         'geography' => true,
+        'queues' => true,
+        'users' => true,
+        'authentication' => true,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Monorepo & Organization Git Synchronization
+    |--------------------------------------------------------------------------
+    |
+    | Non-secret GitHub organization mapping used by `php scribe git:*` and
+    | `php scribe artifact:*` commands to split, publish, and pull standalone
+    | artifact repositories while keeping the starter kit as a unified monorepo.
+    |
+    */
+
+    'git' => [
+        'organization' => env('UGARIT_GIT_ORG', 'ugarit-web'),
+        'artifacts_organization' => env('UGARIT_GIT_ARTIFACTS_ORG', 'ugarit-artifacts'),
+        'repo_prefix' => env('UGARIT_GIT_REPO_PREFIX', ''),
+        'visibility' => env('UGARIT_GIT_VISIBILITY', 'public'),
     ],
 
 ];
