@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Apps\Panel\Providers;
 
+use Apps\Panel\Console\Commands\InstallFeaturesCommand;
 use Heritage\Support\ServiceProvider;
 
 /**
@@ -24,12 +25,17 @@ class PanelAppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Bootstrap any panel surface services.
+     * Bootstrap panel surface services and register console commands.
      *
      * @return void
      */
     public function boot(): void
     {
-        // Panel surface bootstrapping
+        // Guard with class_exists because Chisel removes InstallFeaturesCommand once setup completes.
+        if ($this->app->runningInConsole() && class_exists(InstallFeaturesCommand::class)) {
+            $this->commands([
+                InstallFeaturesCommand::class,
+            ]);
+        }
     }
 }
